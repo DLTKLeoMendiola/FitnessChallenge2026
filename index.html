@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deltek PH Fitness Challenge 2026 - Leg 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #081581;
+    --teal: #00B6C3;
+    --blue: #1742F6;
+    --white: #ffffff;
+    --light: #f0f4ff;
+    --mid: #e2e8f0;
+    --dark-text: #0a1340;
+    --muted: #6b7a99;
+    --gold: #FFB800;
+    --silver: #94A3B8;
+    --bronze: #CD7F32;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Figtree', sans-serif;
+    background: #f0f4ff;
+    color: var(--dark-text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d1fa8 60%, var(--blue) 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,182,195,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(23,66,246,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-inner {
+    position: relative; z-index: 1;
+    padding: 36px 48px 32px;
+  }
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,182,195,0.18);
+    border: 1px solid rgba(0,182,195,0.4);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .header-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .header-title span { color: var(--teal); }
+  .header-sub {
+    font-size: 15px; font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 28px;
+  }
+  .header-stats {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .hstat {
+    display: flex; flex-direction: column;
+  }
+  .hstat-val {
+    font-size: 26px; font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hstat-lbl {
+    font-size: 11px; font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 3px;
+  }
+  .hstat-div {
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+    align-self: stretch;
+  }
+  .tagline {
+    position: absolute; bottom: 16px; right: 48px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    z-index: 1;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  /* SEARCH */
+  .search-section {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 16px rgba(8,21,129,0.07);
+    border: 1px solid rgba(8,21,129,0.06);
+  }
+  .search-label {
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .search-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .search-input-wrap {
+    position: relative; flex: 1; min-width: 220px;
+  }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    border: 2px solid var(--mid);
+    border-radius: 10px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 15px; font-weight: 500;
+    color: var(--dark-text);
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--light);
+  }
+  .search-input:focus { border-color: var(--teal); background: white; }
+  .search-btn {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    border: none; border-radius: 10px;
+    padding: 12px 24px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .search-btn:active { transform: translateY(0); }
+
+  /* RESULT CARD */
+  .result-card {
+    display: none;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: 16px;
+    color: white;
+    animation: fadeIn 0.3s ease;
+  }
+  .result-card.visible { display: block; }
+  .result-name {
+    font-size: 22px; font-weight: 800; margin-bottom: 4px;
+  }
+  .result-rank-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,182,195,0.2);
+    border: 1px solid rgba(0,182,195,0.4);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 12px; font-weight: 700; color: var(--teal);
+    margin-bottom: 20px;
+  }
+  .result-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px;
+  }
+  .result-metric {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .result-metric-val {
+    font-size: 20px; font-weight: 800;
+    color: var(--teal); line-height: 1;
+  }
+  .result-metric-lbl {
+    font-size: 11px; font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-top: 4px;
+  }
+  /* Daily steps mini chart */
+  .mini-chart {
+    margin-top: 20px;
+  }
+  .mini-chart-label {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: rgba(255,255,255,0.5); margin-bottom: 8px;
+  }
+  .mini-bars {
+    display: flex; gap: 2px; align-items: flex-end;
+    height: 48px;
+  }
+  .mini-bar {
+    flex: 1; border-radius: 2px 2px 0 0;
+    background: rgba(0,182,195,0.35);
+    transition: background 0.2s;
+    min-height: 2px;
+    cursor: pointer;
+    position: relative;
+  }
+  .mini-bar.highlighted { background: var(--teal); }
+  .mini-bar:hover { background: rgba(0,182,195,0.8); }
+  .mini-bar .tooltip {
+    display: none;
+    position: absolute; bottom: calc(100% + 4px); left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8); color: white;
+    font-size: 10px; white-space: nowrap;
+    padding: 3px 6px; border-radius: 4px;
+    z-index: 10; pointer-events: none;
+  }
+  .mini-bar:hover .tooltip { display: block; }
+  .no-result {
+    display: none;
+    background: #fff3f3;
+    border: 1px solid #fca5a5;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    color: #991b1b;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .no-result.visible { display: block; }
+
+  /* TABS */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 20px; font-weight: 800;
+    color: var(--navy);
+  }
+  .tab-group {
+    display: flex; gap: 4px;
+    background: var(--mid);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .tab {
+    padding: 8px 18px;
+    border-radius: 7px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer; border: none;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: var(--navy);
+    color: white;
+    box-shadow: 0 2px 8px rgba(8,21,129,0.25);
+  }
+
+  /* DAY SELECTOR */
+  .day-selector-wrap {
+    margin-bottom: 16px;
+    display: none;
+  }
+  .day-selector-wrap.visible { display: block; }
+  .day-label {
+    font-size: 12px; font-weight: 700;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .day-selector {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .day-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; border: 2px solid var(--mid);
+    background: white; color: var(--muted);
+    transition: all 0.15s;
+  }
+  .day-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .day-btn.active {
+    background: var(--teal); border-color: var(--teal);
+    color: white;
+  }
+
+  /* WEEK SELECTOR */
+  .week-selector-wrap {
+    margin-bottom: 16px;
+    display: none;
+  }
+  .week-selector-wrap.visible { display: block; }
+  .week-selector {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .week-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; border: 2px solid var(--mid);
+    background: white; color: var(--muted);
+    transition: all 0.15s;
+  }
+  .week-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .week-btn.active {
+    background: var(--navy); border-color: var(--navy);
+    color: white;
+  }
+
+  /* LEADERBOARD */
+  .leaderboard-wrap {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 16px rgba(8,21,129,0.07);
+    border: 1px solid rgba(8,21,129,0.06);
+    margin-bottom: 32px;
+  }
+  .leaderboard-list {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-top: 4px;
+  }
+  .lb-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--light);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    animation: fadeIn 0.4s ease both;
+  }
+  .lb-row:nth-child(1) { animation-delay: 0.05s; }
+  .lb-row:nth-child(2) { animation-delay: 0.10s; }
+  .lb-row:nth-child(3) { animation-delay: 0.15s; }
+  .lb-row:nth-child(4) { animation-delay: 0.20s; }
+  .lb-row:nth-child(5) { animation-delay: 0.25s; }
+  .lb-row:nth-child(6) { animation-delay: 0.30s; }
+  .lb-row:nth-child(7) { animation-delay: 0.35s; }
+  .lb-row:nth-child(8) { animation-delay: 0.40s; }
+  .lb-row:hover { border-color: rgba(0,182,195,0.3); transform: translateX(3px); }
+  .lb-row.rank-1 { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fde68a; }
+  .lb-row.rank-2 { background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-color: #e2e8f0; }
+  .lb-row.rank-3 { background: linear-gradient(135deg, #fff7ed, #ffedd5); border-color: #fed7aa; }
+
+  .lb-rank {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 15px;
+    flex-shrink: 0;
+    background: var(--mid); color: var(--muted);
+  }
+  .lb-rank.r1 { background: var(--gold); color: white; box-shadow: 0 2px 8px rgba(255,184,0,0.4); }
+  .lb-rank.r2 { background: var(--silver); color: white; }
+  .lb-rank.r3 { background: var(--bronze); color: white; }
+
+  .lb-name {
+    flex: 1;
+    font-size: 15px; font-weight: 700;
+    color: var(--dark-text);
+  }
+  .lb-steps {
+    font-size: 16px; font-weight: 800;
+    color: var(--navy);
+  }
+  .lb-steps-lbl {
+    font-size: 10px; font-weight: 600;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.8px; text-align: right;
+  }
+  .lb-bar-wrap {
+    width: 100px; height: 6px;
+    background: var(--mid); border-radius: 3px;
+    overflow: hidden;
+  }
+  .lb-bar {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--blue));
+    transition: width 0.6s cubic-bezier(.22,.68,0,1.2);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SUMMARY TABLE */
+  .all-table-wrap {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 16px rgba(8,21,129,0.07);
+    border: 1px solid rgba(8,21,129,0.06);
+    overflow-x: auto;
+  }
+  .all-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 14px;
+  }
+  .all-table th {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted);
+    padding: 0 16px 12px;
+    border-bottom: 2px solid var(--mid);
+    text-align: left; white-space: nowrap;
+  }
+  .all-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--mid);
+    font-weight: 500; color: var(--dark-text);
+  }
+  .all-table tr:last-child td { border-bottom: none; }
+  .all-table tr:hover td { background: var(--light); }
+  .rank-cell { font-weight: 800; color: var(--navy); }
+  .medal { font-size: 16px; }
+  .teal-num { color: var(--teal); font-weight: 800; }
+  .goal-chip {
+    display: inline-block;
+    padding: 2px 8px; border-radius: 12px;
+    font-size: 11px; font-weight: 700;
+    background: #dcfce7; color: #166534;
+  }
+  .goal-chip.miss { background: #fee2e2; color: #991b1b; }
+
+  /* MONTH TABS */
+  .month-tabs-wrap {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 16px rgba(8,21,129,0.07);
+    border: 1px solid rgba(8,21,129,0.06);
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .month-tabs-label {
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--navy); white-space: nowrap;
+  }
+  .month-tab-group {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .month-tab {
+    padding: 9px 20px;
+    border-radius: 10px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    border: 2px solid var(--mid);
+    background: white; color: var(--muted);
+    transition: all 0.18s;
+  }
+  .month-tab:hover { border-color: var(--teal); color: var(--teal); }
+  .month-tab.active {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 3px 10px rgba(8,21,129,0.25);
+  }
+  .month-tab.coming-soon {
+    opacity: 0.5; cursor: default;
+  }
+  .month-tab.coming-soon:hover { border-color: var(--mid); color: var(--muted); }
+  .active-month-label {
+    font-size: 12px; font-weight: 600;
+    color: var(--teal); margin-top: 2px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .header-inner { padding: 24px 20px 20px; }
+    .main { padding: 24px 16px 48px; }
+    .search-section, .leaderboard-wrap, .all-table-wrap { padding: 20px 16px; }
+    .header-stats { gap: 16px; }
+    .tagline { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">🏃 Deltek PH Running Club</div>
+    <h1 class="header-title">Deltek PH Fitness Challenge 2026 — <span>Leg 1</span></h1>
+    <p class="header-sub">Consistency Is Key</p>
+    <div class="header-stats">
+      <div class="hstat">
+        <span class="hstat-val" id="total-steps-stat">—</span>
+        <span class="hstat-lbl">Total Steps</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-val" id="participants-stat">4</span>
+        <span class="hstat-lbl">Participants</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-val" id="days-stat">31</span>
+        <span class="hstat-lbl">Days Tracked</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-val" id="top-avg-stat">—</span>
+        <span class="hstat-lbl">Top Avg/Day</span>
+      </div>
+    </div>
+  </div>
+  <div class="tagline">Speed. Clarity. Control.</div>
+</div>
+
+<div class="main">
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <div class="search-label">🔍 Look Up Your Performance</div>
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input class="search-input" id="search-input" type="text" placeholder="Enter your name…" list="name-list">
+        <datalist id="name-list"></datalist>
+      </div>
+      <button class="search-btn" onclick="searchPerson()">Search</button>
+    </div>
+    <div class="result-card" id="result-card">
+      <div class="result-name" id="res-name"></div>
+      <div class="result-rank-badge" id="res-rank-badge"></div>
+      <div class="result-metrics" id="res-metrics"></div>
+      <div class="mini-chart">
+        <div class="mini-chart-label">Daily steps — March 2026</div>
+        <div class="mini-bars" id="mini-bars"></div>
+      </div>
+    </div>
+    <div class="no-result" id="no-result">No participant found with that name. Please check spelling and try again.</div>
+  </div>
+
+  <!-- MONTH TABS -->
+  <div class="month-tabs-wrap">
+    <div class="month-tabs-label">Select Month</div>
+    <div class="month-tab-group" id="month-tab-group">
+      <button class="month-tab active" id="mtab-march" onclick="switchMonth('march')">March 2026</button>
+      <button class="month-tab" id="mtab-april" onclick="switchMonth('april')">April 2026</button>
+      <button class="month-tab" id="mtab-may" onclick="switchMonth('may')">May 2026</button>
+      <button class="month-tab" id="mtab-june" onclick="switchMonth('june')">June 2026</button>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="leaderboard-wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-title">🏆 Top 8 Leaderboard</div>
+        <div class="active-month-label" id="active-month-label">March 2026</div>
+      </div>
+      <div class="tab-group" id="leaderboard-tab-group">
+        <button class="tab active" id="tab-day" onclick="switchTab('day')">Daily</button>
+        <button class="tab" id="tab-week" onclick="switchTab('week')">Weekly</button>
+        <button class="tab" id="tab-month" onclick="switchTab('month')">Monthly</button>
+      </div>
+    </div>
+
+    <!-- Day selector -->
+    <div class="day-selector-wrap visible" id="day-selector-wrap">
+      <div class="day-label">Select Day</div>
+      <div class="day-selector" id="day-selector"></div>
+    </div>
+
+    <!-- Week selector -->
+    <div class="week-selector-wrap" id="week-selector-wrap">
+      <div class="day-label">Select Week</div>
+      <div class="week-selector" id="week-selector"></div>
+    </div>
+
+    <div id="coming-soon-notice" style="display:none; padding:32px 0; text-align:center;">
+      <div style="font-size:40px; margin-bottom:12px;">📅</div>
+      <div style="font-size:16px; font-weight:700; color:var(--navy); margin-bottom:6px;">Data coming soon</div>
+      <div style="font-size:13px; color:var(--muted);">Results for this month will be published once the period ends.</div>
+    </div>
+
+    <div class="leaderboard-list" id="leaderboard-list"></div>
+  </div>
+
+  <!-- ALL PARTICIPANTS TABLE -->
+  <div class="all-table-wrap">
+    <div style="margin-bottom:20px;">
+      <div class="section-title" style="margin-bottom:4px;">📊 Full Standings — <span id="standings-month-label">March 2026</span></div>
+      <p style="font-size:13px;color:var(--muted);">Complete performance summary for all participants</p>
+    </div>
+    <table class="all-table" id="all-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Participant</th>
+          <th>Total Steps</th>
+          <th>Avg / Day</th>
+          <th>Total Distance (km)</th>
+        </tr>
+      </thead>
+      <tbody id="all-table-body"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const DATES = [];
+for(let d=1;d<=31;d++){
+  const dd=String(d).padStart(2,'0');
+  DATES.push(`2026-03-${dd}`);
+}
+
+const WEEKS = [
+  { label: 'Week 1 (Mar 1–7)',   dates: DATES.slice(0,7)  },
+  { label: 'Week 2 (Mar 8–14)',  dates: DATES.slice(7,14) },
+  { label: 'Week 3 (Mar 15–21)', dates: DATES.slice(14,21)},
+  { label: 'Week 4 (Mar 22–28)', dates: DATES.slice(21,28)},
+  { label: 'Week 5 (Mar 29–31)', dates: DATES.slice(28,31)},
+];
+
+const RAW = [
+  { rank:1, name:'Darwin Aboga',     total:277760, avgDaily:8960,  goal:10000, distMi:126.25, distKm:203.18,
+    daily:[22460,20822,970,111,5288,12249,6708,20925,16782,2588,8968,8993,4134,5804,16639,17226,4398,4817,8085,15054,1956,18312,5778,836,1346,5198,5643,3517,14435,8621,9097] },
+  { rank:2, name:'Joan Ebrada',      total:241233, avgDaily:7781,  goal:3000,  distMi:109.65, distKm:176.46,
+    daily:[131,162,464,386,111,2472,30195,10741,9868,3333,5723,126,75,4484,10919,196,38,727,3913,6469,9252,14762,18827,2281,8911,24889,13883,16745,22461,11068,7621] },
+  { rank:3, name:'Leo Kevin Mendiola',total:227947,avgDaily:7353,  goal:10000, distMi:103.61, distKm:166.74,
+    daily:[3476,175,1208,5593,3584,3921,3603,4919,1574,2461,8018,5131,2481,4454,7798,10929,5733,11089,10336,5555,12036,22071,1578,13454,10565,12907,8252,5347,8512,14340,16847] },
+  { rank:4, name:'Janine Llamas',    total:101531, avgDaily:3905,  goal:3000,  distMi:46.15,  distKm:74.27,
+    daily:[587,161,1423,1660,608,10722,12255,6636,4828,2454,6742,5621,6194,6400,1697,2093,3635,862,5078,4657,4626,2425,7470,1245,904,548,null,null,null,null,null] },
+];
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+function fmt(n){ return n==null?'—':n.toLocaleString(); }
+function fmtShort(n){
+  if(n==null) return '—';
+  if(n>=1000000) return (n/1000000).toFixed(1)+'M';
+  if(n>=1000) return (n/1000).toFixed(1)+'K';
+  return n.toString();
+}
+
+function init(){
+  // Header stats
+  const totalAll = RAW.reduce((s,r)=>s+r.total,0);
+  document.getElementById('total-steps-stat').textContent = fmtShort(totalAll);
+  document.getElementById('top-avg-stat').textContent = fmtShort(RAW[0].avgDaily);
+
+  // Datalist
+  const dl = document.getElementById('name-list');
+  RAW.forEach(r=>{ const o=document.createElement('option'); o.value=r.name; dl.appendChild(o); });
+
+  // Day buttons
+  const ds = document.getElementById('day-selector');
+  DATES.forEach((d,i)=>{
+    const b=document.createElement('button');
+    b.className='day-btn'+(i===0?' active':'');
+    b.textContent=`${i+1}`;
+    b.title=d;
+    b.onclick=()=>{ document.querySelectorAll('.day-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderDayLeaderboard(i); };
+    ds.appendChild(b);
+  });
+
+  // Week buttons
+  const ws = document.getElementById('week-selector');
+  WEEKS.forEach((w,i)=>{
+    const b=document.createElement('button');
+    b.className='week-btn'+(i===0?' active':'');
+    b.textContent=w.label;
+    b.onclick=()=>{ document.querySelectorAll('.week-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderWeekLeaderboard(i); };
+    ws.appendChild(b);
+  });
+
+  // All table
+  const tbody = document.getElementById('all-table-body');
+  RAW.forEach(r=>{
+    const medalMap={1:'🥇',2:'🥈',3:'🥉'};
+    const med=medalMap[r.rank]||'';
+    tbody.innerHTML += `<tr>
+      <td class="rank-cell">${med} ${r.rank}</td>
+      <td style="font-weight:700">${r.name}</td>
+      <td class="teal-num">${fmt(r.total)}</td>
+      <td>${fmt(r.avgDaily)}</td>
+      <td>${r.distKm.toFixed(2)}</td>
+    </tr>`;
+  });
+
+  renderDayLeaderboard(0);
+}
+
+// ─── MONTH SWITCHING ──────────────────────────────────────────────────────────
+const MONTH_DATA = {
+  march: { label: 'March 2026', hasData: true },
+  april: { label: 'April 2026', hasData: false },
+  may:   { label: 'May 2026',   hasData: false },
+  june:  { label: 'June 2026',  hasData: false },
+};
+let activeMonth = 'march';
+
+function switchMonth(month){
+  activeMonth = month;
+  // Update month tab buttons
+  Object.keys(MONTH_DATA).forEach(m=>{
+    document.getElementById(`mtab-${m}`).classList.toggle('active', m===month);
+  });
+  const info = MONTH_DATA[month];
+  document.getElementById('active-month-label').textContent = info.label;
+  document.getElementById('standings-month-label').textContent = info.label;
+
+  const comingSoon = document.getElementById('coming-soon-notice');
+  const lbList = document.getElementById('leaderboard-list');
+  const tabGroup = document.getElementById('leaderboard-tab-group');
+  const daySel = document.getElementById('day-selector-wrap');
+  const wkSel = document.getElementById('week-selector-wrap');
+  const allTableWrap = document.querySelector('.all-table-wrap');
+
+  if(!info.hasData){
+    comingSoon.style.display = 'block';
+    lbList.style.display = 'none';
+    tabGroup.style.opacity = '0.35';
+    tabGroup.style.pointerEvents = 'none';
+    daySel.classList.remove('visible');
+    wkSel.classList.remove('visible');
+    // Hide table body, show coming soon in table area
+    allTableWrap.querySelector('tbody').innerHTML = `<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted);font-weight:600;">No data available yet for ${info.label}.</td></tr>`;
+  } else {
+    comingSoon.style.display = 'none';
+    lbList.style.display = 'flex';
+    tabGroup.style.opacity = '1';
+    tabGroup.style.pointerEvents = 'auto';
+    // Reset to day tab
+    switchTab(currentTab);
+    // Rebuild table
+    const tbody = allTableWrap.querySelector('tbody');
+    tbody.innerHTML = '';
+    RAW.forEach(r=>{
+      const medalMap={1:'🥇',2:'🥈',3:'🥉'};
+      const med=medalMap[r.rank]||'';
+      tbody.innerHTML += `<tr>
+        <td class="rank-cell">${med} ${r.rank}</td>
+        <td style="font-weight:700">${r.name}</td>
+        <td class="teal-num">${fmt(r.total)}</td>
+        <td>${fmt(r.avgDaily)}</td>
+        <td>${r.distKm.toFixed(2)}</td>
+      </tr>`;
+    });
+  }
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+let currentTab = 'day';
+function switchTab(tab){
+  currentTab = tab;
+  ['day','week','month'].forEach(t=>{
+    document.getElementById(`tab-${t}`).classList.toggle('active', t===tab);
+  });
+  document.getElementById('day-selector-wrap').classList.toggle('visible', tab==='day');
+  document.getElementById('week-selector-wrap').classList.toggle('visible', tab==='week');
+
+  if(tab==='day'){
+    const activeDayBtn = document.querySelector('.day-btn.active');
+    const idx = activeDayBtn ? [...document.querySelectorAll('.day-btn')].indexOf(activeDayBtn) : 0;
+    renderDayLeaderboard(idx);
+  } else if(tab==='week'){
+    const activeWkBtn = document.querySelector('.week-btn.active');
+    const idx = activeWkBtn ? [...document.querySelectorAll('.week-btn')].indexOf(activeWkBtn) : 0;
+    renderWeekLeaderboard(idx);
+  } else {
+    renderMonthLeaderboard();
+  }
+}
+
+// ─── LEADERBOARD RENDERERS ────────────────────────────────────────────────────
+function renderLeaderboard(data){
+  // data = [{name, steps}] sorted desc, top 8
+  const top8 = data.slice(0,8);
+  const maxSteps = top8[0]?.steps||1;
+  const list = document.getElementById('leaderboard-list');
+  list.innerHTML='';
+  top8.forEach((item,i)=>{
+    const rankNum=i+1;
+    const rankClass=rankNum<=3?`r${rankNum}`:'';
+    const pct=Math.round((item.steps/maxSteps)*100);
+    const row=document.createElement('div');
+    row.className=`lb-row${rankNum<=3?` rank-${rankNum}`:''}`;
+    row.style.animationDelay=`${i*0.05}s`;
+    row.innerHTML=`
+      <div class="lb-rank ${rankClass}">${rankNum}</div>
+      <div class="lb-name">${item.name}</div>
+      <div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:${pct}%"></div></div>
+      </div>
+      <div>
+        <div class="lb-steps">${fmt(item.steps)}</div>
+        <div class="lb-steps-lbl">steps</div>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+function renderDayLeaderboard(dayIdx){
+  const data = RAW
+    .map(r=>({ name:r.name, steps:r.daily[dayIdx]||0 }))
+    .filter(x=>x.steps>0)
+    .sort((a,b)=>b.steps-a.steps);
+  renderLeaderboard(data);
+}
+
+function renderWeekLeaderboard(weekIdx){
+  const wk=WEEKS[weekIdx];
+  const data=RAW.map(r=>{
+    const steps=wk.dates.reduce((s,d,i)=>{
+      const di=DATES.indexOf(d);
+      return s+(r.daily[di]||0);
+    },0);
+    return {name:r.name,steps};
+  }).sort((a,b)=>b.steps-a.steps);
+  renderLeaderboard(data);
+}
+
+function renderMonthLeaderboard(){
+  const data=RAW.map(r=>({name:r.name,steps:r.total})).sort((a,b)=>b.steps-a.steps);
+  renderLeaderboard(data);
+}
+
+// ─── SEARCH ───────────────────────────────────────────────────────────────────
+function searchPerson(){
+  const q=document.getElementById('search-input').value.trim().toLowerCase();
+  const person=RAW.find(r=>r.name.toLowerCase().includes(q));
+  const rc=document.getElementById('result-card');
+  const nr=document.getElementById('no-result');
+
+  if(!person){
+    rc.classList.remove('visible');
+    nr.classList.add('visible');
+    return;
+  }
+  nr.classList.remove('visible');
+  rc.classList.add('visible');
+
+  document.getElementById('res-name').textContent=person.name;
+
+  const medals={1:'🥇 Overall Champion',2:'🥈 2nd Place',3:'🥉 3rd Place',4:'4th Place'};
+  document.getElementById('res-rank-badge').textContent=`${medals[person.rank]||`#${person.rank}`} · Overall Rank #${person.rank} of ${RAW.length}`;
+
+  const metrics=[
+    {val:fmt(person.total), lbl:'Total Steps'},
+    {val:fmt(person.avgDaily), lbl:'Avg Per Day'},
+    {val:`${person.distKm} km`, lbl:'Distance'},
+  ];
+  document.getElementById('res-metrics').innerHTML=metrics.map(m=>`
+    <div class="result-metric">
+      <div class="result-metric-val">${m.val}</div>
+      <div class="result-metric-lbl">${m.lbl}</div>
+    </div>`).join('');
+
+  // Mini bar chart
+  const bars=document.getElementById('mini-bars');
+  bars.innerHTML='';
+  const validSteps=person.daily.filter(x=>x!=null&&x>0);
+  const maxS=Math.max(...validSteps,1);
+  person.daily.forEach((s,i)=>{
+    const bar=document.createElement('div');
+    bar.className='mini-bar'+(s!=null&&s>0?' highlighted':'');
+    const pct=s!=null&&s>0?Math.max(4,Math.round((s/maxS)*100)):4;
+    bar.style.height=pct+'%';
+    const dt=DATES[i];
+    const label=dt?dt.slice(5):'—';
+    bar.innerHTML=`<span class="tooltip">Mar ${i+1}: ${fmt(s)}</span>`;
+    bars.appendChild(bar);
+  });
+}
+
+document.getElementById('search-input').addEventListener('keydown',e=>{ if(e.key==='Enter') searchPerson(); });
+
+init();
+</script>
+</body>
+</html>
